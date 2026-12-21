@@ -3,147 +3,124 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TNPSC Group 4 Study Hub</title>
+  <title>Classic Reader — கதை & பயிற்சி</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f1f5f9;
+      --paper: #faf7f2;
       --card: #ffffff;
-      --ink: #0f172a;
+      --ink: #1e293b;
       --muted: #475569;
-      --primary: #1d4ed8;
-      --primary-dark: #1e3a8a;
-      --accent: #f59e0b;
+      --navy: #1e3a8a;
+      --gold: #d97706;
+      --ok-bg: #dcfce7;
       --ok: #15803d;
+      --bad-bg: #fee2e2;
       --bad: #b91c1c;
+      --wa: #16a34a;
+      --border: #e2e8f0;
     }
-
     * { box-sizing: border-box; }
-
     body {
       margin: 0;
       font-family: 'Noto Sans Tamil', 'Poppins', sans-serif;
       background:
-        radial-gradient(circle at 10% 0%, #dbeafe 0%, transparent 40%),
-        radial-gradient(circle at 95% 10%, #fef3c7 0%, transparent 42%),
-        var(--bg);
+        radial-gradient(circle at 12% 8%, #fde68a44 0%, transparent 38%),
+        radial-gradient(circle at 90% 15%, #bfdbfe55 0%, transparent 40%),
+        var(--paper);
       color: var(--ink);
-      padding-bottom: 40px;
+      padding-bottom: 48px;
     }
+    .wrap { max-width: 740px; margin: 0 auto; padding: 0 14px; }
 
-    .hero {
-      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 60%, #0284c7 100%);
+    header.hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 65%, #334155 100%);
       color: #fff;
       padding: 28px 18px 34px;
       border-bottom-left-radius: 28px;
       border-bottom-right-radius: 28px;
-      box-shadow: 0 12px 28px rgba(30, 58, 138, 0.25);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.18);
     }
-
-    .hero-inner { max-width: 720px; margin: 0 auto; }
-
-    .badge-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
-
-    .pill {
-      background: rgba(255, 255, 255, 0.18);
-      padding: 5px 12px;
+    .brand-pill {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.22);
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      color: #fef3c7;
+      padding: 4px 12px;
       border-radius: 999px;
       font-size: 12px;
-      font-weight: 600;
-    }
-
-    h1 { margin: 0; font-size: 27px; font-weight: 800; }
-    .subtitle { margin: 6px 0 0; color: #dbeafe; font-size: 14px; }
-
-    .container { max-width: 720px; margin: -16px auto 0; padding: 0 14px; }
-
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .tab-btn {
-      background: #fff;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 14px;
-      padding: 12px 8px;
-      font-family: inherit;
       font-weight: 700;
-      font-size: 13px;
-      color: var(--ink);
-      cursor: pointer;
-      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.05);
+      margin-bottom: 10px;
     }
-
-    .tab-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
+    h1 { margin: 0; font-size: 28px; font-weight: 800; letter-spacing: 0.2px; }
+    .quote {
+      margin: 10px 0 0;
+      color: #e2e8f0;
+      font-size: 14px;
+      line-height: 1.65;
+      border-left: 3px solid var(--gold);
+      padding-left: 12px;
     }
 
     .card {
       background: var(--card);
-      border-radius: 20px;
+      border: 1px solid var(--border);
+      border-radius: 22px;
       padding: 18px;
-      margin-bottom: 16px;
+      margin-top: 16px;
       box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
-      border: 1px solid #e2e8f0;
     }
-
-    .section-title {
+    .sec-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin: 0 0 14px;
-      font-size: 18px;
-      font-weight: 800;
+      gap: 8px;
+      margin-bottom: 12px;
     }
-
-    .tag {
+    .sec-title { margin: 0; font-size: 18px; font-weight: 800; }
+    .badge {
+      background: #fef3c7;
+      color: #92400e;
       font-size: 12px;
-      background: #eff6ff;
-      color: var(--primary);
+      font-weight: 800;
       padding: 4px 10px;
       border-radius: 999px;
-      font-weight: 700;
+      white-space: nowrap;
     }
 
-    .syl-item {
-      display: flex;
-      align-items: center;
+    .story-strip {
+      display: grid;
+      grid-template-columns: 1fr;
       gap: 12px;
-      padding: 12px;
-      border-radius: 14px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      margin-bottom: 10px;
-    }
-
-    .syl-item input[type="checkbox"] {
-      width: 20px;
-      height: 20px;
-      accent-color: var(--ok);
-      cursor: pointer;
-    }
-
-    .syl-title { font-weight: 700; font-size: 15px; }
-    .syl-sub { font-size: 12px; color: var(--muted); }
-
-    .q-box {
-      padding: 14px;
+      align-items: center;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
       border-radius: 16px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      margin-bottom: 14px;
+      padding: 14px;
     }
+    @media (min-width: 600px) {
+      .story-strip { grid-template-columns: 140px 1fr; }
+    }
+    .sketch-box {
+      background: #fff;
+      border: 1px dashed #d97706;
+      border-radius: 14px;
+      padding: 8px;
+      text-align: center;
+    }
+    .sketch-box img, .sketch-box svg { width: 100%; max-height: 110px; display: block; border-radius: 10px; object-fit: cover; }
 
-    .q-text { font-weight: 700; margin: 0 0 10px; font-size: 15px; }
-
-    .opt-btn {
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 15px;
+      margin-top: 14px;
+      background: #fcfcfd;
+    }
+    .q-title { margin: 0 0 10px; font-size: 15px; font-weight: 800; line-height: 1.5; }
+    .opt {
       display: block;
       width: 100%;
       text-align: left;
@@ -157,221 +134,326 @@
       font-weight: 600;
       cursor: pointer;
     }
+    .opt:disabled { cursor: default; }
+    .opt.ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 800; }
+    .opt.bad { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); font-weight: 800; }
 
-    .opt-btn.correct { background: #dcfce7; border-color: var(--ok); color: var(--ok); }
-    .opt-btn.wrong { background: #fee2e2; border-color: var(--bad); color: var(--bad); }
-
-    .score-box {
-      text-align: center;
-      padding: 16px;
-      border-radius: 16px;
-      background: #eff6ff;
+    .exp-box {
+      display: none;
+      margin-top: 10px;
+      border-radius: 14px;
+      padding: 12px;
       border: 1px solid #bfdbfe;
-      margin-top: 10px;
+      background: #eff6ff;
     }
-
-    .score-num { font-size: 26px; font-weight: 800; color: var(--primary-dark); }
-
-    .wa-btn {
-      display: inline-block;
+    .exp-box.show { display: block; }
+    .exp-status { font-size: 13px; font-weight: 800; margin-bottom: 6px; }
+    .exp-status.ok { color: var(--ok); }
+    .exp-status.bad { color: var(--bad); }
+    .exp-note {
+      background: #fef9c3;
+      border-left: 4px solid var(--gold);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #422006;
+    }
+    .exp-img {
       margin-top: 10px;
-      background: #16a34a;
-      color: #fff;
-      text-decoration: none;
-      padding: 11px 18px;
+      width: 100%;
+      max-height: 180px;
+      object-fit: cover;
       border-radius: 12px;
-      font-weight: 800;
-      font-size: 14px;
+      border: 1px solid #cbd5e1;
+      display: none;
     }
 
-    .reset-btn {
-      background: var(--primary);
+    .summary-box {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #eff6ff, #fef3c7);
+      border: 1px solid #fcd34d;
+      text-align: center;
+    }
+    .score-big { font-size: 28px; font-weight: 800; color: var(--navy); }
+
+    .field { margin-bottom: 12px; }
+    label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+    .req { color: var(--bad); }
+    input, select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 14px;
+      background: #fff;
+    }
+    .err { color: var(--bad); font-size: 13px; font-weight: 700; min-height: 18px; margin-bottom: 8px; }
+    .wa-btn {
+      width: 100%;
+      background: var(--wa);
       color: #fff;
       border: none;
-      border-radius: 12px;
-      padding: 10px 16px;
+      border-radius: 14px;
+      padding: 14px 18px;
       font-family: inherit;
-      font-weight: 700;
+      font-weight: 800;
+      font-size: 15px;
       cursor: pointer;
-      margin-left: 8px;
     }
-
-    .hidden { display: none; }
+    .hint { font-size: 12px; color: var(--muted); margin-top: 8px; text-align: center; line-height: 1.5; }
   </style>
 </head>
 <body>
   <header class="hero">
-    <div class="hero-inner">
-      <div class="badge-row">
-        <span class="pill">TNPSC Group 4</span>
-        <span class="pill">Tamil + GS + Maths</span>
-        <span class="pill">Daily Mock Test</span>
-      </div>
-      <h1>TNPSC Group 4 Study Hub</h1>
-      <p class="subtitle">தினசரிப் பாடத்திட்டம், மாதிரித் தேர்வு & மதிப்பெண் பதிவு — ஒரே இடத்தில்</p>
+    <div class="wrap">
+      <span class="brand-pill">CLASSIC READER</span>
+      <h1>புத்தகமாகப் படியுங்கள்… ஆசிரியர் அருகில் இருப்பது போல்</h1>
+      <p class="quote">
+        மனப்பாடம் செய்வது தேர்வுக்காக மட்டுமே; இயல்பாகப் புரிந்துகொள்வது வாழ்நாளுக்கு.
+        முதலில் 5 கேள்விப் பயிற்சியைச் செய்து பாருங்கள் — தவறானாலும் பரவாயில்லை, அங்கே தான் பாடம் தொடங்குகிறது.
+      </p>
     </div>
   </header>
 
-  <main class="container">
-    <div class="tabs">
-      <button class="tab-btn active" onclick="showTab('syllabus', this)">📚 பாடத்திட்டம்</button>
-      <button class="tab-btn" onclick="showTab('quiz', this)">📝 மாதிரித் தேர்வு</button>
-      <button class="tab-btn" onclick="showTab('notes', this)">⭐ முக்கியக் குறிப்புகள்</button>
-    </div>
-
-    <section id="tab-syllabus" class="card">
-      <div class="section-title">
-        <span>Group 4 Study Tracker</span>
-        <span class="tag" id="progressTag">0 / 6 முடிந்தது</span>
+  <main class="wrap">
+    <section class="card">
+      <div class="story-strip">
+        <div class="sketch-box" aria-hidden="true">
+          <svg viewBox="0 0 160 110">
+            <rect x="10" y="14" width="66" height="82" rx="8" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2"/>
+            <rect x="84" y="14" width="66" height="82" rx="8" fill="#fef9c3" stroke="#d97706" stroke-width="2"/>
+            <line x1="22" y1="34" x2="64" y2="34" stroke="#1e3a8a" stroke-width="3" stroke-linecap="round"/>
+            <line x1="22" y1="48" x2="58" y2="48" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+            <line x1="96" y1="34" x2="138" y2="34" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
+            <line x1="96" y1="48" x2="130" y2="48" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div style="font-weight:800;font-size:15px;">இன்றைய திறந்த 5-கேள்விப் பயணம்</div>
+          <div style="font-size:13px;color:#475569;margin-top:4px;line-height:1.55;">
+            ஒவ்வொரு பதிலுக்கும் உடனே விளக்கம் வரும். முடித்ததும் கீழே உள்ள விவரங்களை நிரப்பி
+            <b>Classic Reader</b> கிளாஸ் / PDF-க்காக WhatsApp-ல் இணையலாம்.
+          </div>
+        </div>
       </div>
-      <div id="syllabusList"></div>
+
+      <div class="sec-head" style="margin-top:16px;">
+        <h2 class="sec-title">5 கேள்வி Mock Test</h2>
+        <span class="badge" id="qProgress">0 / 5 பதிலளிக்கப்பட்டது</span>
+      </div>
+
+      <div id="quizList"></div>
+
+      <div class="summary-box" id="summaryBox">
+        <div style="font-size:13px;font-weight:700;color:#475569;">உங்கள் மதிப்பெண்</div>
+        <div class="score-big" id="scoreText">0 / 5</div>
+        <div style="font-size:13px;margin-top:4px;color:#1e293b;">
+          இந்த விளக்கப் பாணி பிடித்திருந்தால் கீழே உங்கள் விவரங்களை அனுப்பி <b>PDF / Class</b> விவரம் கேளுங்கள்.
+        </div>
+      </div>
     </section>
 
-    <section id="tab-quiz" class="card hidden">
-      <div class="section-title">
-        <span>தினசரி மாதிரித் தேர்வு</span>
-        <span class="tag">5 கேள்விகள்</span>
+    <section class="card" id="joinSection">
+      <div class="sec-head">
+        <h2 class="sec-title">Classic Reader கிளாஸில் சேர / PDF வாங்க</h2>
+        <span class="badge">WhatsApp Direct</span>
       </div>
-      <div id="quizContainer"></div>
-      <div class="score-box">
-        <div>உங்கள் மதிப்பெண்</div>
-        <div class="score-num" id="scoreText">0 / 5</div>
-        <a id="waShare" class="wa-btn" href="#" target="_blank" rel="noopener">WhatsApp-ல் பகிர்</a>
-        <button class="reset-btn" onclick="resetQuiz()">மீண்டும் எழுது</button>
-      </div>
-    </section>
 
-    <section id="tab-notes" class="card hidden">
-      <div class="section-title">
-        <span>விரைவுத் திருப்புதல் (Quick Notes)</span>
-        <span class="tag">Must Know</span>
+      <div class="field">
+        <label>பெயர் <span class="req">*</span></label>
+        <input id="stuName" type="text" placeholder="உங்கள் முழுப் பெயர்" required />
       </div>
-      <div class="q-box">
-        <p class="q-text">1. திருக்குறள்</p>
-        <div class="syl-sub">மொத்தம் 133 அதிகாரங்கள், 1330 குறட்பாக்கள். அறத்துப்பால் (38), பொருட்பால் (70), இன்பத்துப்பால் (25).</div>
+
+      <div class="field">
+        <label>போன் நம்பர் (WhatsApp — 10 இலக்கம்) <span class="req">*</span></label>
+        <input id="stuPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="எ.கா: 9876543210" required />
       </div>
-      <div class="q-box">
-        <p class="q-text">2. இந்திய அரசியலமைப்பு</p>
-        <div class="syl-sub">அடிப்படை உரிமைகள்: பிரிவு 12 முதல் 35 வரை (பகுதி III).</div>
+
+      <div class="field">
+        <label>ஈமெயில் ஐடி <span class="req">*</span></label>
+        <input id="stuEmail" type="email" placeholder="example@gmail.com" required />
       </div>
-      <div class="q-box">
-        <p class="q-text">3. கணிதம் - எளிய வட்டி</p>
-        <div class="syl-sub">சூத்திரம்: SI = (P × N × R) / 100.</div>
+
+      <div class="field">
+        <label>நீங்கள் என்ன படித்திருக்கிறீர்கள்? (Qualification) <span class="req">*</span></label>
+        <input id="stuQual" type="text" placeholder="எ.கா: B.A English, B.Com, 12th, Diploma" required />
+      </div>
+
+      <div class="field">
+        <label>என்ன படிக்க ஆசைப்படுகிறீர்கள்? <span class="req">*</span></label>
+        <input id="stuGoal" type="text" placeholder="எ.கா: English Grammar, SSC Preparation, Notes" required />
+      </div>
+
+      <div class="field">
+        <label>எந்தத் தேர்வு எழுத ஆசைப்படுகிறீர்கள்? <span class="req">*</span></label>
+        <select id="stuExam" required>
+          <option value="">-- தேர்வைத் தேர்ந்தெடுக்கவும் --</option>
+          <option value="TNPSC Group 4">TNPSC Group 4</option>
+          <option value="TNPSC Group 2">TNPSC Group 2</option>
+          <option value="SSC CGL / CHSL / MTS">SSC CGL / CHSL / MTS</option>
+          <option value="Banking / Railways">Banking / Railways</option>
+          <option value="Other">மற்றவை</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>எந்த கோர்ஸ் எடுத்துப் படிக்கிறீர்கள்? <span class="req">*</span></label>
+        <select id="stuCourse" required>
+          <option value="">-- கோர்ஸைத் தேர்ந்தெடுக்கவும் --</option>
+          <option value="Classic Reader — English Grammar Notes PDF (₹199)">English Grammar Notes PDF (₹199)</option>
+          <option value="Classic Reader — SSC Strategy & Syllabus PDF (₹199)">SSC Strategy & Syllabus PDF (₹199)</option>
+          <option value="Classic Reader — Grammar + SSC Combo PDF (₹299)">Grammar + SSC Combo PDF (₹299)</option>
+          <option value="Classic Reader — 3-Month Mock Test & Class (₹499)">3-Month Mock Test & Class (₹499)</option>
+          <option value="Classic Reader — TNPSC Group 4 Study Pack">TNPSC Group 4 Study Pack</option>
+        </select>
+      </div>
+
+      <div class="err" id="formErr"></div>
+      <button class="wa-btn" type="button" onclick="sendToWhatsApp()">WhatsApp-ல் விவரம் அனுப்பி QR கேட்கவும்</button>
+      <div class="hint">
+        லிங்க் உங்கள் WhatsApp-க்குச் செல்லும். அங்கே பேசிய பிறகு QR/Scanner அனுப்பப்படும்; பேமெண்ட் முடிந்ததும் PDF / Test விவரங்கள் பகிரப்படும்.
       </div>
     </section>
   </main>
 
   <script>
-    const SYLLABUS = [
-      { title: "பொதுத் தமிழ் - இலக்கணம்", sub: "எழுத்து, சொல், பொருள், யாப்பு, அணி" },
-      { title: "பொதுத் தமிழ் - இலக்கியம்", sub: "திருக்குறள், சிலப்பதிகாரம், மணிமேகலை" },
-      { title: "தமிழக வரலாறு & பண்பாடு", sub: "சங்க காலம் முதல் சுதந்திரப் போராட்டம் வரை" },
-      { title: "இந்திய அரசியலமைப்பு", sub: "அடிப்படை உரிமைகள், கடமைகள், நாடாளுமன்றம்" },
-      { title: "பொது அறிவியல்", sub: "இயற்பியல், வேதியியல், உயிரியல் அடிப்படைகள்" },
-      { title: "திறனறிவும் மனக்கணக்கு நுண்ணறிவும்", sub: "சதவீதம், விகிதம், LCM/HCF, வட்டி" }
-    ];
+    const WA_NUMBER = "916369150294";
+    // உங்கள் சொந்த விளக்கப் படம் இருந்தால் கீழே சேர்க்கவும் (எ.கா: "reader-sketch.jpg")
+    const VISUAL_CARD_IMG = "";
 
-    const QUESTIONS = [
+    const QUIZ = [
       {
-        q: "1. திருக்குறளில் மொத்தம் எத்தனை அதிகாரங்கள் உள்ளன?",
+        q: "1. ஆங்கில எழுத்துகளில் உயிரெழுத்துகள் (Vowels) எத்தனை?",
+        opts: ["4", "5", "6", "7"],
+        ans: 1,
+        note: "தமிழில் உயிரெழுத்துகள் போல, ஆங்கிலத்தில் a, e, i, o, u ஆகிய 5 எழுத்துகள் அடிப்படை ஒலிகள். வார்த்தை உருவாக இவை பெரும்பாலும் துணை நிற்கும்."
+      },
+      {
+        q: "2. திருக்குறளில் மொத்தம் எத்தனை அதிகாரங்கள் உள்ளன?",
         opts: ["120", "133", "135", "108"],
-        ans: 1
+        ans: 1,
+        note: "133 அதிகாரங்கள், ஒவ்வொன்றிலும் 10 குறள் என மொத்தம் 1330 குறட்பாக்கள். எண்ணிக்கையை கதையோடு நினைவில் வைத்தால் குழப்பம் வராது."
       },
       {
-        q: "2. 'சிலப்பதிகாரம்' நூலை இயற்றியவர் யார்?",
+        q: "3. 'சிலப்பதிகாரம்' நூலை இயற்றியவர் யார்?",
         opts: ["திருவள்ளுவர்", "கம்பர்", "இளங்கோவடிகள்", "சீத்தலைச் சாத்தனார்"],
-        ans: 2
-      },
-      {
-        q: "3. இந்திய அரசியலமைப்பின் அடிப்படை உரிமைகள் எந்தப் பகுதியில் உள்ளன?",
-        opts: ["பகுதி II", "பகுதி III", "பகுதி IV", "பகுதி V"],
-        ans: 1
+        ans: 2,
+        note: "ஐம்பெருங்காப்பியங்களில் முதன்மையானது சிலப்பதிகாரம்; இதை இயற்றியவர் இளங்கோவடிகள்."
       },
       {
         q: "4. 200-ன் 15% என்பது எவ்வளவு?",
         opts: ["20", "25", "30", "35"],
-        ans: 2
+        ans: 2,
+        note: "10% என்பது 20; மீதி 5% என்பது 10. இரண்டையும் கூட்டினால் 30 — ஃபார்முலா இல்லாமலேயே மனக்கணக்கில் போடலாம்."
       },
       {
-        q: "5. திராவிட மொழிகளின் ஒப்பிலக்கணம் என்ற நூலை எழுதியவர் யார்?",
-        opts: ["கால்டுவெல்", "வீரமாமுனிவர்", "ஜி.யு. போப்", "பரிதிமாற்கலைஞர்"],
-        ans: 0
+        q: "5. இந்திய அரசியலமைப்பில் அடிப்படை உரிமைகள் எந்தப் பகுதியில் உள்ளன?",
+        opts: ["பகுதி II", "பகுதி III", "பகுதி IV", "பகுதி V"],
+        ans: 1,
+        note: "பகுதி III (பிரிவு 12–35) அடிப்படை உரிமைகளைப் பேசுகிறது. குழப்பம் தவிர்க்க பகுதி எண்ணை தனியாக குறித்துப் படியுங்கள்."
       }
     ];
 
     let score = 0;
     const answered = {};
 
-    function showTab(name, btn) {
-      document.getElementById("tab-syllabus").classList.toggle("hidden", name !== "syllabus");
-      document.getElementById("tab-quiz").classList.toggle("hidden", name !== "quiz");
-      document.getElementById("tab-notes").classList.toggle("hidden", name !== "notes");
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-    }
-
-    function renderSyllabus() {
-      const el = document.getElementById("syllabusList");
-      el.innerHTML = SYLLABUS.map((item, i) => `
-        <label class="syl-item">
-          <input type="checkbox" id="chk-${i}" onchange="updateProgress()" />
-          <div>
-            <div class="syl-title">${item.title}</div>
-            <div class="syl-sub">${item.sub}</div>
-          </div>
-        </label>
-      `).join("");
-    }
-
-    function updateProgress() {
-      let done = 0;
-      SYLLABUS.forEach((_, i) => {
-        if (document.getElementById(`chk-${i}`).checked) done++;
-      });
-      document.getElementById("progressTag").textContent = `${done} / ${SYLLABUS.length} முடிந்தது`;
-    }
-
     function renderQuiz() {
-      const el = document.getElementById("quizContainer");
-      el.innerHTML = QUESTIONS.map((q, qi) => `
-        <div class="q-box">
-          <p class="q-text">${q.q}</p>
-          ${q.opts.map((opt, oi) => `
-            <button class="opt-btn" id="opt-${qi}-${oi}" onclick="pickAnswer(${qi}, ${oi})">${opt}</button>
+      const el = document.getElementById("quizList");
+      el.innerHTML = QUIZ.map((item, qi) => `
+        <div class="q-card">
+          <p class="q-title">${item.q}</p>
+          ${item.opts.map((opt, oi) => `
+            <button class="opt" id="btn-${qi}-${oi}" onclick="choose(${qi}, ${oi})">${opt}</button>
           `).join("")}
+          <div class="exp-box" id="exp-${qi}">
+            <div class="exp-status" id="status-${qi}"></div>
+            <div class="exp-note" id="note-${qi}"></div>
+            <img class="exp-img" id="img-${qi}" alt="Classic Reader விளக்கப் படம்" />
+          </div>
         </div>
       `).join("");
-      updateScore();
     }
 
-    function pickAnswer(qi, oi) {
+    function choose(qi, oi) {
       if (answered[qi]) return;
       answered[qi] = true;
-      const correct = QUESTIONS[qi].ans;
-      const btn = document.getElementById(`opt-${qi}-${oi}`);
-      if (oi === correct) {
-        btn.classList.add("correct");
-        score++;
-      } else {
-        btn.classList.add("wrong");
-        document.getElementById(`opt-${qi}-${correct}`).classList.add("correct");
+
+      const item = QUIZ[qi];
+      const isRight = oi === item.ans;
+      if (isRight) score++;
+
+      item.opts.forEach((_, idx) => {
+        const b = document.getElementById(`btn-${qi}-${idx}`);
+        b.disabled = true;
+        if (idx === item.ans) b.classList.add("ok");
+        else if (idx === oi && !isRight) b.classList.add("bad");
+      });
+
+      const exp = document.getElementById(`exp-${qi}`);
+      const status = document.getElementById(`status-${qi}`);
+      const note = document.getElementById(`note-${qi}`);
+      const img = document.getElementById(`img-${qi}`);
+
+      exp.classList.add("show");
+      status.className = "exp-status " + (isRight ? "ok" : "bad");
+      status.textContent = isRight
+        ? "சரியான பதில்! (Green)"
+        : `தவறான பதில் (Red) — சரியான விடை: ${item.opts[item.ans]}`;
+      note.innerHTML = `<b>Classic Reader விளக்கம்:</b> ${item.note}`;
+
+      if (VISUAL_CARD_IMG) {
+        img.src = VISUAL_CARD_IMG;
+        img.style.display = "block";
       }
-      updateScore();
+
+      const count = Object.keys(answered).length;
+      document.getElementById("qProgress").textContent = `${count} / ${QUIZ.length} பதிலளிக்கப்பட்டது`;
+      document.getElementById("scoreText").textContent = `${score} / ${QUIZ.length}`;
     }
 
-    function updateScore() {
-      document.getElementById("scoreText").textContent = `${score} / ${QUESTIONS.length}`;
-      const text = `TNPSC Group 4 Mock Test Result: ${score} / ${QUESTIONS.length}`;
-      document.getElementById("waShare").href = `https://wa.me/?text=${encodeURIComponent(text)}`;
+    function sendToWhatsApp() {
+      const err = document.getElementById("formErr");
+      const name = document.getElementById("stuName").value.trim();
+      const phone = document.getElementById("stuPhone").value.replace(/\D/g, "");
+      const email = document.getElementById("stuEmail").value.trim();
+      const qual = document.getElementById("stuQual").value.trim();
+      const goal = document.getElementById("stuGoal").value.trim();
+      const exam = document.getElementById("stuExam").value;
+      const course = document.getElementById("stuCourse").value;
+
+      if (!name) return (err.textContent = "தயவுசெய்து பெயரை உள்ளிடவும்.");
+      if (!/^\d{10}$/.test(phone)) return (err.textContent = "சரியான 10 இலக்க WhatsApp போன் நம்பரை உள்ளிடவும்.");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return (err.textContent = "சரியான ஈமெயில் ஐடியை உள்ளிடவும்.");
+      if (!qual) return (err.textContent = "உங்கள் படிப்பு விவரத்தை (Qualification) நிரப்பவும்.");
+      if (!goal) return (err.textContent = "என்ன படிக்க ஆசைப்படுகிறீர்கள் என்பதை நிரப்பவும்.");
+      if (!exam) return (err.textContent = "எழுத விரும்பும் தேர்வைத் தேர்ந்தெடுக்கவும்.");
+      if (!course) return (err.textContent = "எந்த கோர்ஸ் எடுத்துப் படிக்கிறீர்கள் என்பதைத் தேர்ந்தெடுக்கவும்.");
+
+      err.textContent = "";
+      const orderId = "CR-" + Math.floor(100000 + Math.random() * 900000);
+      const answeredCount = Object.keys(answered).length;
+
+      const msg = [
+        `Classic Reader — புதிய விண்ணப்பம் (${orderId})`,
+        `எடுத்த கோர்ஸ்: ${course}`,
+        `பெயர்: ${name}`,
+        `போன் (WhatsApp): ${phone}`,
+        `ஈமெயில்: ${email}`,
+        `படிப்பு: ${qual}`,
+        `படிக்க விரும்புவது: ${goal}`,
+        `எக்ஸாம் இலக்கு: ${exam}`,
+        `5-கேள்வி டெஸ்ட் மதிப்பெண்: ${score} / ${QUIZ.length} (${answeredCount} பதிலளிக்கப்பட்டது)`,
+        `QR / Scanner அனுப்புங்கள்; பேமெண்ட் பேசி PDF / Test விவரம் பெறுகிறேன்.`
+      ].join("\n");
+
+      const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank", "noopener");
     }
 
-    function resetQuiz() {
-      score = 0;
-      Object.keys(answered).forEach(k => delete answered[k]);
-      renderQuiz();
-    }
-
-    renderSyllabus();
     renderQuiz();
   </script>
 </body>
