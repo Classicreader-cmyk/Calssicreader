@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ta">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Classic Reader</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #f4f6fa; color: #0f172a; }
+    header { background: #0b1f3a; color: #fff; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 16px; }
+    .card { background: #fff; border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+    button { background: #ea580c; color: #fff; border: 0; border-radius: 8px; padding: 10px 14px; font-weight: 600; cursor: pointer; }
+    .sec { background: #e2e8f0; color: #0f172a; }
+    .opt { display: block; width: 100%; text-align: left; margin: 6px 0; background: #f8fafc; color: #0f172a; border: 1px solid #cbd5e1; }
+    .opt.sel { background: #dbeafe; border-color: #0b1f3a; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Classic Reader</strong>
+    <button class="sec" onclick="toggleLang()">தமிழ் | English</button>
+  </header>
+  <div class="wrap">
+    <div class="card">
+      <h2 id="title">தினசரி Bilingual Quiz — ₹199/மாதம்</h2>
+      <p id="sub">No Audio / No Video. Text & Test Only.</p>
+      <button onclick="showPlan()">₹199 Plan</button>
+      <div id="plan" style="display:none; margin-top:10px; color:#334155;">
+        Payment விவரம் உறுதி செய்ததும் Access activate செய்யப்படும்.
+      </div>
+    </div>
+    <div class="card" id="quiz"></div>
+  </div>
+  <script>
+    let lang = "ta";
+    const qs = [
+      {
+        ta: "அடிப்படை உரிமைகள் எந்தப் பகுதியில் உள்ளன?",
+        en: "Which part covers Fundamental Rights?",
+        opts: ["Part II", "Part III", "Part IV", "Part V"],
+        ans: 1
+      },
+      {
+        ta: "ஒளியின் வேகம் அதிகம் எதில்?",
+        en: "Speed of light is maximum in?",
+        opts: ["Water", "Glass", "Vacuum", "Air"],
+        ans: 2
+      }
+    ];
+    let picked = {};
+    function toggleLang() {
+      lang = lang === "ta" ? "en" : "ta";
+      document.getElementById("title").textContent =
+        lang === "ta" ? "தினசரி Bilingual Quiz — ₹199/மாதம்" : "Daily Bilingual Quiz — ₹199/mo";
+      document.getElementById("sub").textContent =
+        lang === "ta" ? "No Audio / No Video. Text & Test Only." : "No Audio / No Video. Text & Test Only.";
+      render();
+    }
+    function showPlan() {
+      const p = document.getElementById("plan");
+      p.style.display = p.style.display === "none" ? "block" : "none";
+    }
+    function choose(qi, oi) { picked[qi] = oi; render(); }
+    function render() {
+      let score = 0;
+      let html = "<h3>Sample Quiz</h3>";
+      qs.forEach((q, qi) => {
+        if (picked[qi] === q.ans) score++;
+        html += `<p><strong>${qi + 1}.</strong> ${lang === "ta" ? q.ta : q.en}</p>`;
+        q.opts.forEach((o, oi) => {
+          html += `<button class="opt ${picked[qi] === oi ? "sel" : ""}" onclick="choose(${qi},${oi})">${o}</button>`;
+        });
+      });
+      html += `<p><strong>Score: ${score}/${qs.length}</strong></p>`;
+      document.getElementById("quiz").innerHTML = html;
+    }
+    render();
+  </script>
+</body>
+</html>
